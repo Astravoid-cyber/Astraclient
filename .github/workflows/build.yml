@@ -30,3 +30,13 @@ jobs:
 
       - name: Build mod
         run: gradle --no-daemon clean build
+
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: astraclient-minecraft-26.2
+          path: |
+            build/libs/astraclient-*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
+          retention-days: 14
