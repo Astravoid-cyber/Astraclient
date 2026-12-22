@@ -37,7 +37,9 @@ Implemented:
   - PVP: FPS and coordinates.
   - SURVIVAL: coordinates.
   - STREAMER: FPS and coordinates.
-  - CUSTOM: FPS and coordinates.
+  - CUSTOM: independently configured FPS and coordinate widgets.
+- FPS and coordinate widget toggles are available in the settings screen and persist in ASTRACLIENT's own configuration.
+- Choosing an individual widget toggle switches the HUD profile to CUSTOM.
 - Widgets use fixed, separated anchors and text-only rendering to keep per-frame work small.
 - The layer checks the 26.2 HUD hidden state and does not render without a player/world.
 
@@ -45,11 +47,11 @@ This is the first HUD foundation, not the final draggable HUD editor. Widget pos
 
 ## CI and artifact verification
 
-- Latest verified build commit: 65872c115b1dec0368237cf29047f273abb33f4c.
-- GitHub Actions run 51082067271 compiled and packaged successfully.
-- The workflow uploaded the artifact named `astraclient-minecraft-26.2`.
-- Artifact size reported by GitHub: 17,618 bytes.
-- Artifact retention expiry reported by GitHub: 2027-01-05.
+- HUD foundation build commit: 65872c115b1dec0368237cf29047f273abb33f4c; GitHub Actions run 51082067271 compiled and packaged successfully.
+- Custom HUD widget controls build commit: 900622cb0afaca4b4e7e1affca0fb588d46f4e6b; GitHub Actions run 51082429295 completed its build and artifact-upload steps successfully.
+- The workflow uploaded the artifact named `astraclient-minecraft-26.2` for both successful milestones.
+- Latest artifact size reported by GitHub: 18,763 bytes.
+- Latest artifact retention expiry reported by GitHub: 2027-01-05.
 - Build artifact upload is now part of the workflow.
 
 ## Not yet verified
