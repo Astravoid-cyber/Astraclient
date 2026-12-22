@@ -19,6 +19,8 @@ import java.util.Properties;
 public final class ClientSettingsStore {
     private static final String PERFORMANCE_KEY = "profile.performance";
     private static final String HUD_KEY = "profile.hud";
+    private static final String HUD_FPS_KEY = "hud.widget.fps";
+    private static final String HUD_COORDINATES_KEY = "hud.widget.coordinates";
 
     private final Path configDirectory =
             FabricLoader.getInstance().getConfigDir().resolve("astraclient");
@@ -26,6 +28,8 @@ public final class ClientSettingsStore {
 
     private PerformanceProfile performanceProfile = PerformanceProfile.BALANCED;
     private HudProfile hudProfile = HudProfile.MINIMAL;
+    private boolean fpsWidgetEnabled = true;
+    private boolean coordinatesWidgetEnabled = false;
 
     public void load() {
         if (!Files.exists(settingsFile)) {
@@ -42,6 +46,8 @@ public final class ClientSettingsStore {
             hudProfile = HudProfile.fromId(
                     properties.getProperty(HUD_KEY, HudProfile.MINIMAL.id())
             );
+            fpsWidgetEnabled = Boolean.parseBoolean(properties.getProperty(HUD_FPS_KEY, "true"));
+            coordinatesWidgetEnabled = Boolean.parseBoolean(properties.getProperty(HUD_COORDINATES_KEY, "false"));
         } catch (IOException exception) {
             Astraclient.LOGGER.error("Could not load ASTRACLIENT settings; using safe defaults.", exception);
             performanceProfile = PerformanceProfile.BALANCED;
@@ -53,6 +59,8 @@ public final class ClientSettingsStore {
         Properties properties = new Properties();
         properties.setProperty(PERFORMANCE_KEY, performanceProfile.id());
         properties.setProperty(HUD_KEY, hudProfile.id());
+        properties.setProperty(HUD_FPS_KEY, Boolean.toString(fpsWidgetEnabled));
+        properties.setProperty(HUD_COORDINATES_KEY, Boolean.toString(coordinatesWidgetEnabled));
 
         Path temporaryFile = settingsFile.resolveSibling(settingsFile.getFileName() + ".tmp");
         try {
@@ -99,6 +107,24 @@ public final class ClientSettingsStore {
             throw new IllegalArgumentException("HUD profile cannot be null.");
         }
         hudProfile = profile;
+        save();
+    }
+
+    public boolean isFpsWidgetEnabled() {
+        return fpsWidgetEnabled;
+    }
+
+    public void setFpsWidgetEnabled(boolean enabled) {
+        fpsWidgetEnabled = enabled;
+        save();
+    }
+
+    public boolean isCoordinatesWidgetEnabled() {
+        return coordinatesWidgetEnabled;
+    }
+
+    public void setCoordinatesWidgetEnabled(boolean enabled) {
+        coordinatesWidgetEnabled = enabled;
         save();
     }
 
