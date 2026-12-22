@@ -1,15 +1,14 @@
 package com.astravoid.astraclient.client.gui;
 
 import com.astravoid.astraclient.client.config.ClientSettingsStore;
+import com.astravoid.astraclient.client.performance.PerformanceProfileManager;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /**
  * First usable ASTRACLIENT settings surface.
- *
- * Profile selection is persisted here; applying actual graphics/HUD changes
- * is implemented by the later performance and HUD systems.
+ * Performance selections apply real Minecraft graphics options and persist.
  */
 public final class AstraclientSettingsScreen extends Screen {
     private final Screen parent;
@@ -31,7 +30,9 @@ public final class AstraclientSettingsScreen extends Screen {
             ClientSettingsStore.PerformanceProfile[] profiles =
                     ClientSettingsStore.PerformanceProfile.values();
             int next = (settings.getPerformanceProfile().ordinal() + 1) % profiles.length;
-            settings.setPerformanceProfile(profiles[next]);
+            ClientSettingsStore.PerformanceProfile selected = profiles[next];
+            settings.setPerformanceProfile(selected);
+            PerformanceProfileManager.apply(this.minecraft.options, selected);
             button.setMessage(performanceLabel());
         }).bounds(left, top, buttonWidth, 20).build();
         this.addRenderableWidget(performanceButton);
