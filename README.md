@@ -16,7 +16,7 @@ ASTRACLIENT is an independently developed client-side mod with its own settings,
 
 ## Current implementation
 
-<badge>Pre-release</badge>
+**Pre-release / under construction.**
 
 - Right Shift opens the ASTRACLIENT settings screen.
 - Performance profiles: MAXIMUM_FPS, LOW, BALANCED, HIGH, ULTRA and CUSTOM.
