@@ -7,8 +7,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /**
- * First usable ASTRACLIENT settings surface.
- * Performance selections apply real Minecraft graphics options and persist.
+ * Initial ASTRACLIENT settings surface for performance and HUD configuration.
  */
 public final class AstraclientSettingsScreen extends Screen {
     private final Screen parent;
@@ -22,9 +21,9 @@ public final class AstraclientSettingsScreen extends Screen {
 
     @Override
     protected void init() {
-        int buttonWidth = Math.min(260, this.width - 40);
+        int buttonWidth = Math.min(280, this.width - 32);
         int left = (this.width - buttonWidth) / 2;
-        int top = this.height / 2 - 48;
+        int top = this.height / 2 - 62;
 
         Button performanceButton = Button.builder(performanceLabel(), button -> {
             ClientSettingsStore.PerformanceProfile[] profiles =
@@ -42,21 +41,53 @@ public final class AstraclientSettingsScreen extends Screen {
             int next = (settings.getHudProfile().ordinal() + 1) % profiles.length;
             settings.setHudProfile(profiles[next]);
             button.setMessage(hudLabel());
-        }).bounds(left, top + 28, buttonWidth, 20).build();
+        }).bounds(left, top + 27, buttonWidth, 20).build();
         this.addRenderableWidget(hudButton);
 
+        Button fpsButton = Button.builder(fpsLabel(), button -> {
+            settings.setHudProfile(ClientSettingsStore.HudProfile.CUSTOM);
+            settings.setFpsWidgetEnabled(!settings.isFpsWidgetEnabled());
+            button.setMessage(fpsLabel());
+            this.children().forEach(child -> {
+                if (child instanceof Button other && other.getMessage().getString().startsWith("HUD profile:")) {
+                    other.setMessage(hudLabel());
+                }
+            });
+        }).bounds(left, top + 54, buttonWidth, 20).build();
+        this.addRenderableWidget(fpsButton);
+
+        Button coordinatesButton = Button.builder(coordinatesLabel(), button -> {
+            settings.setHudProfile(ClientSettingsStore.HudProfile.CUSTOM);
+            settings.setCoordinatesWidgetEnabled(!settings.isCoordinatesWidgetEnabled());
+            button.setMessage(coordinatesLabel());
+            this.children().forEach(child -> {
+                if (child instanceof Button other && other.getMessage().getString().startsWith("HUD profile:")) {
+                    other.setMessage(hudLabel());
+                }
+            });
+        }).bounds(left, top + 81, buttonWidth, 20).build();
+        this.addRenderableWidget(coordinatesButton);
+
         Button closeButton = Button.builder(Component.literal("Back"), button -> onClose())
-                .bounds(left, top + 68, buttonWidth, 20)
+                .bounds(left, top + 108, buttonWidth, 20)
                 .build();
         this.addRenderableWidget(closeButton);
     }
 
     private Component performanceLabel() {
-        return Component.literal("Performance profile: " + settings.getPerformanceProfile().name());
+        return Component.literal("Performance: " + settings.getPerformanceProfile().name());
     }
 
     private Component hudLabel() {
         return Component.literal("HUD profile: " + settings.getHudProfile().name());
+    }
+
+    private Component fpsLabel() {
+        return Component.literal("FPS widget: " + (settings.isFpsWidgetEnabled() ? "ON" : "OFF"));
+    }
+
+    private Component coordinatesLabel() {
+        return Component.literal("Coordinates: " + (settings.isCoordinatesWidgetEnabled() ? "ON" : "OFF"));
     }
 
     @Override
