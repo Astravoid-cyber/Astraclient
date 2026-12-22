@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "astraclient",
+  "version": "${version}",
+  "name": "ASTRACLIENT",
+  "description": "A modular, performance-conscious Minecraft client experience.",
+  "authors": [
+    "Astravoid-cyber"
+  ],
+  "contact": {
+    "sources": "https://github.com/Astravoid-cyber/Astraclient"
+  },
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.astravoid.astraclient.Astraclient"
+    ],
+    "client": [
+      "com.astravoid.astraclient.client.AstraclientClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
