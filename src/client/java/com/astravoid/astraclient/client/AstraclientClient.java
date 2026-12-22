@@ -2,18 +2,43 @@ package com.astravoid.astraclient.client;
 
 import com.astravoid.astraclient.Astraclient;
 import com.astravoid.astraclient.client.config.ClientSettingsStore;
+import com.astravoid.astraclient.client.gui.AstraclientSettingsScreen;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.resources.Identifier;
+import org.lwjgl.glfw.GLFW;
 
 public final class AstraclientClient implements ClientModInitializer {
+    private static final ClientSettingsStore SETTINGS = new ClientSettingsStore();
+
+    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
+            Identifier.fromNamespaceAndPath("astraclient", "main")
+    );
+
     @Override
     public void onInitializeClient() {
-        ClientSettingsStore settings = new ClientSettingsStore();
-        settings.load();
+        SETTINGS.load();
+
+        KeyMapping openSettings = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.astraclient.open_settings",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                CATEGORY
+        ));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openSettings.consumeClick()) {
+                client.gui.setScreen(new AstraclientSettingsScreen(client.gui.screen(), SETTINGS));
+            }
+        });
 
         Astraclient.LOGGER.info(
-                "ASTRACLIENT client initialized with performance profile '{}' and HUD profile '{}'.",
-                settings.getPerformanceProfile(),
-                settings.getHudProfile()
+                "ASTRACLIENT initialized. Performance profile: '{}'; HUD profile: '{}'.",
+                SETTINGS.getPerformanceProfile(),
+                SETTINGS.getHudProfile()
         );
     }
 }
