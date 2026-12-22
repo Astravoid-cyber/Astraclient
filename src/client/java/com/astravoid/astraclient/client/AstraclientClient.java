@@ -3,6 +3,7 @@ package com.astravoid.astraclient.client;
 import com.astravoid.astraclient.Astraclient;
 import com.astravoid.astraclient.client.config.ClientSettingsStore;
 import com.astravoid.astraclient.client.gui.AstraclientSettingsScreen;
+import com.astravoid.astraclient.client.hud.AstraclientHud;
 import com.astravoid.astraclient.client.performance.PerformanceProfileManager;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
@@ -22,6 +23,7 @@ public final class AstraclientClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         SETTINGS.load();
+        AstraclientHud.register(SETTINGS::getHudProfile);
 
         KeyMapping openSettings = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.astraclient.open_settings",
