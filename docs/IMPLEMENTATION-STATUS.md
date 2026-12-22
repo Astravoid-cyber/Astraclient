@@ -4,40 +4,60 @@ Target: Minecraft Java 26.2 + Fabric
 
 ## Milestone 1 — Project foundation
 
-Implemented in source:
-- Fabric Loom project configuration aligned with the official Fabric 26.2 example.
+Implemented:
+- Fabric Loom project configuration for Minecraft 26.2.
 - Main and client entrypoints.
 - ASTRACLIENT-owned configuration directory.
-- Persistent performance and HUD profile identifiers, stored independently.
-- Safe defaults when settings are missing or invalid.
-- Temporary-file save followed by atomic replacement where supported.
+- Persistent performance and HUD profile identifiers.
+- Safe defaults and atomic settings-file replacement where supported.
 - GitHub Actions build workflow using Java 25 and Gradle 9.9.4.
-- Initial in-game ASTRACLIENT settings screen.
-- Right Shift keybind to open the settings screen while the client is running.
-- Click-to-cycle performance and HUD profile selectors; selections save immediately.
-- English translations for the keybind and its Controls category.
+- Right Shift keybind and initial in-game settings screen.
+- English keybind/category translations.
 
-## Milestone 2 — First performance-profile implementation
+## Milestone 2 — Performance profiles
 
-Implemented in source:
-- Performance profiles now change actual Minecraft 26.2 graphics options.
-- Profiles control render distance, simulation distance, entity distance, graphics preset, clouds, particles, ambient occlusion, entity shadows, biome blending, weather radius, chunk fade, and anisotropic filtering.
-- The first non-CUSTOM profile saves a separate ASTRACLIENT-owned snapshot of the user's original values.
-- Selecting CUSTOM restores that saved snapshot rather than guessing at defaults.
-- Graphics settings are saved through Minecraft's own options save method.
-- The manager uses Minecraft's option objects rather than editing options.txt directly.
+Implemented:
+- MAXIMUM_FPS, LOW, BALANCED, HIGH, ULTRA and CUSTOM profiles.
+- Profiles apply Minecraft graphics options through their OptionInstance APIs.
+- Controls include render and simulation distance, entity distance, graphics preset, clouds, particles, ambient occlusion, entity shadows, biome blend, weather radius, chunk fade and anisotropic filtering.
+- Original values are saved to a separate ASTRACLIENT baseline file before the first preset is applied.
+- CUSTOM restores the saved baseline.
+- Minecraft's own options save method persists the changed values.
 
-Profile tuning is a starting point, not a guaranteed FPS result. MAXIMUM_FPS and LOW are intentionally conservative; HIGH and ULTRA increase visual load. The best setting depends on the world, resource packs, other mods, and device temperature.
+The profile values are starting presets, not guaranteed FPS results. Performance must be measured in-game on the target device.
 
-## Verification status
+## Milestone 3 — First HUD widgets
 
-- Source and build files committed: yes.
-- Previous GitHub Actions build: passed on Java 25 / Gradle 9.9.4 (run 51079917807).
-- Performance profile implementation committed: yes.
-- Build after performance implementation: pending.
-- Build artifact uploaded by CI: no.
-- Local Gradle build executed: no.
-- Minecraft client launch test: no.
-- In-game profile switching and baseline restoration test: no.
+Implemented:
+- A named Fabric HUD layer registered through HudElementRegistry.
+- FPS text widget.
+- Player XYZ coordinate text widget.
+- Profile-driven visibility:
+  - MINIMAL: FPS.
+  - PVP: FPS and coordinates.
+  - SURVIVAL: coordinates.
+  - STREAMER: FPS and coordinates.
+  - CUSTOM: FPS and coordinates.
+- Widgets use fixed, separated anchors and text-only rendering to keep per-frame work small.
+- The layer checks the 26.2 HUD hidden state and does not render without a player/world.
 
-A successful CI build confirms compilation and packaging only. It does not prove runtime behaviour or FPS improvement. The profile manager must pass a new CI build and then be tested in Minecraft before being treated as fully verified.
+This is the first HUD foundation, not the final draggable HUD editor. Widget positioning, scale, styling, independent toggles and saved custom layouts remain planned.
+
+## CI and artifact verification
+
+- Latest verified build commit: 65872c115b1dec0368237cf29047f273abb33f4c.
+- GitHub Actions run 51082067271 compiled and packaged successfully.
+- The workflow uploaded the artifact named `astraclient-minecraft-26.2`.
+- Artifact size reported by GitHub: 17,618 bytes.
+- Artifact retention expiry reported by GitHub: 2027-01-05.
+- Build artifact upload is now part of the workflow.
+
+## Not yet verified
+
+- Minecraft client launch and in-game behaviour.
+- Performance profile switching and baseline restoration in a live game.
+- HUD visibility and layout in a live game.
+- Actual FPS improvement on the target laptop.
+- Compatibility with other mods, resource packs and shaders.
+
+A successful CI build proves source compilation and packaging. It does not prove runtime behaviour or performance. Do not describe untested runtime features as verified.
