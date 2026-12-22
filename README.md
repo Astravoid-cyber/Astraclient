@@ -1,8 +1,8 @@
 # ASTRACLIENT
 
-**A curated Minecraft Java 26.2 Fabric modpack.**
+**A performance-conscious Minecraft Java client mod for Fabric.**
 
-ASTRACLIENT aims to deliver a polished, configurable Minecraft experience that stays responsive on modest hardware. It is a modpack with its own identity—not a renamed copy of third-party mods.
+ASTRACLIENT is an independently developed client-side mod with its own settings, HUD widgets and performance profiles. It is not a renamed copy of a third-party client or mod.
 
 ## Current target
 
@@ -10,39 +10,52 @@ ASTRACLIENT aims to deliver a polished, configurable Minecraft experience that s
 |---|---|
 | Minecraft | Java Edition 26.2 |
 | Loader | Fabric |
-| Product | Ready-to-play modpack |
-| Priorities | Stability, performance, useful features, clean UI |
-| Initial hardware profile | Ryzen 3 3200U, Radeon Vega 3, 20 GB RAM, Windows 11 |
+| Java | 25 |
+| Project type | Client-side Fabric mod |
+| Priorities | Stability, performance, useful utilities and a clean interface |
 
-## Status
+## Current implementation
 
-**Pre-release / under construction.** This repository currently contains planning and audit documents. It does not yet contain a verified playable modpack.
+<badge>Pre-release</badge>
 
-- [Version target](docs/VERSION-TARGET.md)
-- [Reference pack audit](docs/REFERENCE-PACK-AUDIT.md)
-- [Compatibility audit draft](docs/COMPATIBILITY-AUDIT-DRAFT-1.md)
-- [Reference and development plan](docs/ASTRACLIENT-REFERENCE-PLAN.md)
+- Right Shift opens the ASTRACLIENT settings screen.
+- Performance profiles: MAXIMUM_FPS, LOW, BALANCED, HIGH, ULTRA and CUSTOM.
+- Performance profiles adjust selected vanilla graphics options.
+- The first profile application saves an ASTRACLIENT-owned snapshot of the original graphics values; CUSTOM restores that snapshot.
+- HUD profiles: MINIMAL, PVP, SURVIVAL, STREAMER and CUSTOM.
+- FPS and XYZ coordinate HUD widgets.
+- Custom profile supports independently toggling the FPS and coordinate widgets.
+- HUD widget settings and selected profiles persist in the ASTRACLIENT config.
+
+The current HUD uses simple fixed positions and text rendering. A draggable editor, additional widgets and the custom menu are not implemented yet.
+
+## Build
+
+The repository's GitHub Actions workflow builds the mod using Java 25 and Gradle 9.9.4.
+
+1. Open the repository's **Actions** tab.
+2. Select the latest successful **Build ASTRACLIENT** run.
+3. Under **Artifacts**, download `astraclient-minecraft-26.2`.
+4. Use a Minecraft 26.2 Fabric instance with a compatible Fabric Loader and Fabric API.
+
+The artifact is a CI build, not a promise of runtime-tested compatibility. Back up your instance before testing pre-release builds.
+
+## Development status
+
+See [Implementation Status](docs/IMPLEMENTATION-STATUS.md) for implemented features, CI results and what still needs in-game testing.
 
 ## Design principles
 
-1. Verify Minecraft 26.2 support, Fabric compatibility, dependencies, conflicts and client/server requirements before including a mod.
-2. Prioritise measured performance. Shaders and expensive visual effects should be optional.
-3. Keep the HUD clean, configurable and free of duplicate indicators.
+1. Verify Minecraft 26.2 support and Fabric API compatibility before adding features.
+2. Prioritise measured performance; avoid expensive rendering and unnecessary background work.
+3. Keep the HUD clean, configurable and free of overlapping widgets.
 4. Preserve third-party names, authorship, licence notices and required credits. Redistribution depends on each project's licence and terms.
-5. Create ASTRACLIENT branding and original modules independently.
-6. Mark features complete only after testing in a clean instance.
-
-## Planned layout
-
-- `docs/` — decisions, compatibility notes, test records and credits
-- `pack/` — curated manifest and launcher export after validation
-- `config/` — tested default configurations
-- `assets/` — original ASTRACLIENT branding
-- `src/` — independently developed ASTRACLIENT components, if needed
+5. Implement ASTRACLIENT modules independently and do not copy third-party source or assets without permission.
+6. Mark features complete only after build and runtime verification.
 
 ## Bug reports
 
-Include Minecraft, Fabric Loader and Java versions, pack revision, reproduction steps and relevant `latest.log` or crash report. Remove personal information before sharing logs.
+Include Minecraft, Fabric Loader, Fabric API and Java versions, the ASTRACLIENT build, reproduction steps and relevant `latest.log` or crash report. Remove personal information before sharing logs.
 
 ## Disclaimer
 
