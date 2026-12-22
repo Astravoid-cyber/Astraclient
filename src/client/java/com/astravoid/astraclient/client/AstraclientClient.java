@@ -23,7 +23,7 @@ public final class AstraclientClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         SETTINGS.load();
-        AstraclientHud.register(SETTINGS::getHudProfile);
+        AstraclientHud.register(SETTINGS);
 
         KeyMapping openSettings = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.astraclient.open_settings",
