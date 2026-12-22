@@ -24,7 +24,7 @@ public final class AstraclientHud {
     public static void register(Supplier<HudProfile> profileSupplier) {
         HudElementRegistry.addLast(HUD_ID, (graphics, deltaTracker) -> {
             Minecraft client = Minecraft.getInstance();
-            if (client.player == null || client.level == null || client.options.hideGui) {
+            if (client.player == null || client.level == null || client.gui.hud.isHidden()) {
                 return;
             }
 
