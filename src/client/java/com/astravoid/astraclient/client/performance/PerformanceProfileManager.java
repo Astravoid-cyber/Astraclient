@@ -69,18 +69,18 @@ public final class PerformanceProfileManager {
             double chunkFade,
             int anisotropy
     ) {
-        options.renderDistance().setValue(renderDistance);
-        options.simulationDistance().setValue(simulationDistance);
-        options.entityDistanceScaling().setValue(entityDistance);
-        options.graphicsPreset().setValue(graphics);
-        options.cloudStatus().setValue(clouds);
-        options.particles().setValue(particles);
-        options.ambientOcclusion().setValue(ambientOcclusion);
-        options.entityShadows().setValue(entityShadows);
-        options.biomeBlendRadius().setValue(biomeBlend);
-        options.weatherRadius().setValue(weatherRadius);
-        options.chunkSectionFadeInTime().setValue(chunkFade);
-        options.maxAnisotropyBit().setValue(anisotropy);
+        options.renderDistance().set(renderDistance);
+        options.simulationDistance().set(simulationDistance);
+        options.entityDistanceScaling().set(entityDistance);
+        options.graphicsPreset().set(graphics);
+        options.cloudStatus().set(clouds);
+        options.particles().set(particles);
+        options.ambientOcclusion().set(ambientOcclusion);
+        options.entityShadows().set(entityShadows);
+        options.biomeBlendRadius().set(biomeBlend);
+        options.weatherRadius().set(weatherRadius);
+        options.chunkSectionFadeInTime().set(chunkFade);
+        options.maxAnisotropyBit().set(anisotropy);
     }
 
     private static void captureBaselineIfMissing(Options options) {
@@ -141,7 +141,7 @@ public final class PerformanceProfileManager {
     }
 
     private static <T> void put(Properties values, String key, OptionInstance<T> option) {
-        values.setProperty(key, String.valueOf(option.getValue()));
+        values.setProperty(key, String.valueOf(option.get()));
     }
 
     private static <T> void restore(
@@ -152,7 +152,7 @@ public final class PerformanceProfileManager {
     ) {
         String value = values.getProperty(key);
         if (value != null) {
-            option.setValue(parser.apply(value));
+            option.set(parser.apply(value));
         }
     }
 
