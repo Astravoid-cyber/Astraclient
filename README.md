@@ -8,7 +8,7 @@ ASTRACLIENT is an independently developed client-side mod with its own settings,
 
 | Item | Target |
 |---|---|
-| Minecraft | Java Edition 26.2 |
+| Minecraft | Java Edition 26.4.1 |
 | Loader | Fabric |
 | Java | 25 |
 | Project type | Client-side Fabric mod |
@@ -27,7 +27,7 @@ ASTRACLIENT is an independently developed client-side mod with its own settings,
 - Custom profile supports independently toggling the FPS and coordinate widgets.
 - HUD widget settings and selected profiles persist in the ASTRACLIENT config.
 
-The current HUD uses simple fixed positions and text rendering. A draggable editor, additional widgets and the custom menu are not implemented yet.
+The HUD editor is under development. Build and in-game verification are still required before this feature is considered complete.
 
 ## Build
 
@@ -35,8 +35,8 @@ The repository's GitHub Actions workflow builds the mod using Java 25 and Gradle
 
 1. Open the repository's **Actions** tab.
 2. Select the latest successful **Build ASTRACLIENT** run.
-3. Under **Artifacts**, download `astraclient-minecraft-26.2`.
-4. Use a Minecraft 26.2 Fabric instance with a compatible Fabric Loader and Fabric API.
+3. Under **Artifacts**, download `astraclient-minecraft-26.4.1`.
+4. Use a Minecraft 26.4.1 Fabric instance with a compatible Fabric Loader and Fabric API.
 
 The artifact is a CI build, not a promise of runtime-tested compatibility. Back up your instance before testing pre-release builds.
 
@@ -46,7 +46,7 @@ See [Implementation Status](docs/IMPLEMENTATION-STATUS.md) for implemented featu
 
 ## Design principles
 
-1. Verify Minecraft 26.2 support and Fabric API compatibility before adding features.
+1. Verify Minecraft 26.4.1 support and Fabric API compatibility before adding features.
 2. Prioritise measured performance; avoid expensive rendering and unnecessary background work.
 3. Keep the HUD clean, configurable and free of overlapping widgets.
 4. Preserve third-party names, authorship, licence notices and required credits. Redistribution depends on each project's licence and terms.
