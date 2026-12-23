@@ -21,6 +21,10 @@ public final class ClientSettingsStore {
     private static final String HUD_KEY = "profile.hud";
     private static final String HUD_FPS_KEY = "hud.widget.fps";
     private static final String HUD_COORDINATES_KEY = "hud.widget.coordinates";
+    private static final String HUD_FPS_X_KEY = "hud.widget.fps.x";
+    private static final String HUD_FPS_Y_KEY = "hud.widget.fps.y";
+    private static final String HUD_COORDINATES_X_KEY = "hud.widget.coordinates.x";
+    private static final String HUD_COORDINATES_Y_KEY = "hud.widget.coordinates.y";
 
     private final Path configDirectory =
             FabricLoader.getInstance().getConfigDir().resolve("astraclient");
@@ -30,6 +34,10 @@ public final class ClientSettingsStore {
     private HudProfile hudProfile = HudProfile.MINIMAL;
     private boolean fpsWidgetEnabled = true;
     private boolean coordinatesWidgetEnabled = false;
+    private int fpsX = 8;
+    private int fpsY = 8;
+    private int coordinatesX = 8;
+    private int coordinatesY = 20;
 
     public void load() {
         if (!Files.exists(settingsFile)) {
@@ -48,6 +56,10 @@ public final class ClientSettingsStore {
             );
             fpsWidgetEnabled = Boolean.parseBoolean(properties.getProperty(HUD_FPS_KEY, "true"));
             coordinatesWidgetEnabled = Boolean.parseBoolean(properties.getProperty(HUD_COORDINATES_KEY, "false"));
+            fpsX = readPosition(properties, HUD_FPS_X_KEY, 8);
+            fpsY = readPosition(properties, HUD_FPS_Y_KEY, 8);
+            coordinatesX = readPosition(properties, HUD_COORDINATES_X_KEY, 8);
+            coordinatesY = readPosition(properties, HUD_COORDINATES_Y_KEY, 20);
         } catch (IOException exception) {
             Astraclient.LOGGER.error("Could not load ASTRACLIENT settings; using safe defaults.", exception);
             performanceProfile = PerformanceProfile.BALANCED;
@@ -61,6 +73,10 @@ public final class ClientSettingsStore {
         properties.setProperty(HUD_KEY, hudProfile.id());
         properties.setProperty(HUD_FPS_KEY, Boolean.toString(fpsWidgetEnabled));
         properties.setProperty(HUD_COORDINATES_KEY, Boolean.toString(coordinatesWidgetEnabled));
+        properties.setProperty(HUD_FPS_X_KEY, Integer.toString(fpsX));
+        properties.setProperty(HUD_FPS_Y_KEY, Integer.toString(fpsY));
+        properties.setProperty(HUD_COORDINATES_X_KEY, Integer.toString(coordinatesX));
+        properties.setProperty(HUD_COORDINATES_Y_KEY, Integer.toString(coordinatesY));
 
         Path temporaryFile = settingsFile.resolveSibling(settingsFile.getFileName() + ".tmp");
         try {
@@ -125,6 +141,31 @@ public final class ClientSettingsStore {
 
     public void setCoordinatesWidgetEnabled(boolean enabled) {
         coordinatesWidgetEnabled = enabled;
+        save();
+    }
+
+    private static int readPosition(Properties properties, String key, int fallback) {
+        try {
+            return Math.max(0, Integer.parseInt(properties.getProperty(key, Integer.toString(fallback))));
+        } catch (NumberFormatException ignored) {
+            return fallback;
+        }
+    }
+
+    public int getFpsX() { return fpsX; }
+    public int getFpsY() { return fpsY; }
+    public int getCoordinatesX() { return coordinatesX; }
+    public int getCoordinatesY() { return coordinatesY; }
+
+    public void setFpsPosition(int x, int y) {
+        fpsX = Math.max(0, x);
+        fpsY = Math.max(0, y);
+        save();
+    }
+
+    public void setCoordinatesPosition(int x, int y) {
+        coordinatesX = Math.max(0, x);
+        coordinatesY = Math.max(0, y);
         save();
     }
 
