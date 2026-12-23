@@ -18,7 +18,7 @@ public final class AstraclientHud {
     }
 
     public static void register(ClientSettingsStore settings) {
-        HudElementRegistry.addLast(HUD_ID, (graphics, deltaTracker) -> {
+        HudElementRegistry.addLast(HUD_ID, graphics -> {
             Minecraft client = Minecraft.getInstance();
             if (client.player == null || client.level == null || client.gui.hud.isHidden()) {
                 return;
@@ -39,14 +39,16 @@ public final class AstraclientHud {
             }
 
             if (showFps) {
-                graphics.text(client.font, "FPS: " + client.getFps(), settings.getFpsX(), settings.getFpsY(), 0xFFFFFFFF);
+                graphics.text(client.font, "FPS: " + client.getFps(),
+                        settings.getFpsX(), settings.getFpsY(), 0xFFFFFFFF);
             }
 
             if (showCoordinates) {
                 var position = client.player.blockPosition();
                 String coordinates = "XYZ: " + position.getX() + " "
                         + position.getY() + " " + position.getZ();
-                graphics.text(client.font, coordinates, settings.getCoordinatesX(), settings.getCoordinatesY(), 0xFFFFFFFF);
+                graphics.text(client.font, coordinates,
+                        settings.getCoordinatesX(), settings.getCoordinatesY(), 0xFFFFFFFF);
             }
         });
     }
