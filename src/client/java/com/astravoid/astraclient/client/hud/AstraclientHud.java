@@ -39,14 +39,14 @@ public final class AstraclientHud {
             }
 
             if (showFps) {
-                graphics.text(client.font, "FPS: " + client.getFps(), 8, 8, 0xFFFFFFFF);
+                graphics.text(client.font, "FPS: " + client.getFps(), settings.getFpsX(), settings.getFpsY(), 0xFFFFFFFF);
             }
 
             if (showCoordinates) {
                 var position = client.player.blockPosition();
                 String coordinates = "XYZ: " + position.getX() + " "
                         + position.getY() + " " + position.getZ();
-                graphics.text(client.font, coordinates, 8, showFps ? 20 : 8, 0xFFFFFFFF);
+                graphics.text(client.font, coordinates, settings.getCoordinatesX(), settings.getCoordinatesY(), 0xFFFFFFFF);
             }
         });
     }
