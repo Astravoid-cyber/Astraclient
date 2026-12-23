@@ -160,13 +160,11 @@ public final class ClientSettingsStore {
     public void setFpsPosition(int x, int y) {
         fpsX = Math.max(0, x);
         fpsY = Math.max(0, y);
-        save();
     }
 
     public void setCoordinatesPosition(int x, int y) {
         coordinatesX = Math.max(0, x);
         coordinatesY = Math.max(0, y);
-        save();
     }
 
     public enum PerformanceProfile {
