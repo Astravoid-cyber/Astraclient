@@ -1,21 +1,21 @@
 # ASTRACLIENT — Official Version Target
 
-**Decision date:** 2026-12-22
+**Decision date:** 2026-12-23
 
 ## Primary target
 
-ASTRACLIENT's first and primary release targets **Minecraft Java 26.2 with Fabric**.
+ASTRACLIENT's first and primary release targets **Minecraft Java 26.4.1 with Fabric**.
 
 The project is not currently targeting Minecraft 1.21.10 or a multi-version release matrix. Do not spend development time maintaining separate legacy/modern editions unless the project owner explicitly changes this decision later.
 
 ## Build policy
 
-- Use Minecraft 26.2-compatible Fabric mods and dependencies only.
+- Use Minecraft 26.4.1-compatible Fabric mods and dependencies only.
 - Verify compatibility from each JAR's embedded metadata and the relevant upstream release information; filenames alone are not proof.
-- Keep a single reproducible 26.2 modpack manifest with exact versions and source links.
+- Keep a single reproducible 26.4.1 modpack manifest with exact versions and source links.
 - Preserve third-party mod names, authorship, licence notices and distribution terms.
 - Use ASTRACLIENT branding for the curated pack and original assets/code, not by disguising or renaming third-party mods.
-- Test the complete pack in a clean Minecraft 26.2 instance before calling it playable.
+- Test the complete pack in a clean Minecraft 26.4.1 instance before calling it playable.
 
 ## Laptop profile
 
@@ -27,7 +27,7 @@ The existing 142-JAR archive is a reference collection. It has not yet been prov
 
 ## Next steps
 
-1. Confirm all candidate mods support Minecraft 26.2 and Fabric.
+1. Confirm all candidate mods support Minecraft 26.4.1 and Fabric.
 2. Resolve dependencies and remove duplicates/conflicts.
 3. Review redistribution terms for each selected mod.
 4. Create the curated manifest and original ASTRACLIENT configuration/branding.
