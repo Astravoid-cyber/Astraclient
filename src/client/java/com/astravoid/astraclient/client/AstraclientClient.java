@@ -11,7 +11,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public final class AstraclientClient implements ClientModInitializer {
     private static final ClientSettingsStore SETTINGS = new ClientSettingsStore();
@@ -27,14 +26,13 @@ public final class AstraclientClient implements ClientModInitializer {
 
         KeyMapping openSettings = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.astraclient.open_settings",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_RIGHT_SHIFT,
                 CATEGORY
         ));
 
         boolean[] initialProfileApplied = {false};
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            // Wait for the first client tick so the options object is fully ready.
             if (!initialProfileApplied[0]) {
                 PerformanceProfileManager.apply(client.options, SETTINGS.getPerformanceProfile());
                 initialProfileApplied[0] = true;
