@@ -141,7 +141,10 @@ public final class PerformanceProfileManager {
     }
 
     private static <T> void put(Properties values, String key, OptionInstance<T> option) {
-        values.setProperty(key, String.valueOf(option.get()));
+        Object value = option.get();
+        values.setProperty(key, value instanceof Enum<?> enumValue
+                ? enumValue.name()
+                : String.valueOf(value));
     }
 
     private static <T> void restore(
