@@ -27,6 +27,15 @@ public final class AstraclientHudEditorScreen extends Screen {
     }
 
     @Override
+    protected void init() {
+        int buttonWidth = 120;
+        this.addRenderableWidget(net.minecraft.client.gui.components.Button.builder(
+                Component.literal("Done"), button -> onClose())
+                .bounds((this.width - buttonWidth) / 2, this.height - 52, buttonWidth, 20)
+                .build());
+    }
+
+    @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         this.renderBackground(graphics, mouseX, mouseY, delta);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, 18, 0xFFFFFFFF);
@@ -92,6 +101,7 @@ public final class AstraclientHudEditorScreen extends Screen {
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         if (button == 0 && dragging != DragTarget.NONE) {
             dragging = DragTarget.NONE;
+            settings.save();
             return true;
         }
         return super.mouseReleased(mouseX, mouseY, button);
