@@ -6,6 +6,7 @@ import com.astravoid.astraclient.client.gui.AstraclientSettingsScreen;
 import com.astravoid.astraclient.client.hud.AstraclientHud;
 import com.astravoid.astraclient.client.performance.PerformanceProfileManager;
 import com.mojang.blaze3d.platform.InputConstants;
+import org.lwjgl.glfw.GLFW;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -26,8 +27,8 @@ public final class AstraclientClient implements ClientModInitializer {
 
         KeyMapping openSettings = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.astraclient.open_settings",
-                InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_RIGHT_SHIFT,
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT,
                 CATEGORY
         ));
 
