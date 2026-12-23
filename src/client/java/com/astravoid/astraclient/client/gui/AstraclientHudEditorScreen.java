@@ -117,6 +117,7 @@ public final class AstraclientHudEditorScreen extends Screen {
 
     @Override
     public void onClose() {
+        settings.save();
         this.minecraft.gui.setScreen(this.parent);
     }
 
