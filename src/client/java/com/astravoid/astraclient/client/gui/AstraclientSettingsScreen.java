@@ -75,7 +75,7 @@ public final class AstraclientSettingsScreen extends Screen {
         this.addRenderableWidget(editorButton);
 
         Button closeButton = Button.builder(Component.literal("Back"), button -> onClose())
-                .bounds(left, top + 108, buttonWidth, 20)
+                .bounds(left, top + 135, buttonWidth, 20)
                 .build();
         this.addRenderableWidget(closeButton);
     }
