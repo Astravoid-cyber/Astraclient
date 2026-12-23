@@ -68,6 +68,12 @@ public final class AstraclientSettingsScreen extends Screen {
         }).bounds(left, top + 81, buttonWidth, 20).build();
         this.addRenderableWidget(coordinatesButton);
 
+        Button editorButton = Button.builder(Component.literal("Edit HUD layout"), button ->
+                this.minecraft.gui.setScreen(new AstraclientHudEditorScreen(this, settings)))
+                .bounds(left, top + 108, buttonWidth, 20)
+                .build();
+        this.addRenderableWidget(editorButton);
+
         Button closeButton = Button.builder(Component.literal("Back"), button -> onClose())
                 .bounds(left, top + 108, buttonWidth, 20)
                 .build();
